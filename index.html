@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7e8ed">
+<title>Makeup Trend Studio | استودیوی ترند میکاپ</title>
+<style>
+:root{--pink:#d98fa8;--pink2:#f4dce5;--cream:#fffaf5;--ink:#45343b;--muted:#927e84;--gold:#b58a56;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#fffaf5ed;backdrop-filter:blur(12px);border-bottom:1px solid #f0e2e4;padding:13px 16px}
+.top{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#e9b5c6,#fff0e8);display:grid;place-items:center;font-size:22px}
+.brand b{display:block;font-size:15px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:10px}
+.pill{border:1px solid #ead5dc;background:#fff;border-radius:30px;padding:8px 12px;color:#956477;font-size:11px}
+main{max-width:980px;margin:auto;padding:18px 15px 92px}
+.hero{background:linear-gradient(125deg,#f4dce5,#fff0e5 60%,#f9e9d8);border-radius:25px;padding:24px 20px;position:relative;overflow:hidden;min-height:190px}
+.hero:after{content:"✿";position:absolute;left:15px;bottom:-48px;font-size:170px;color:#fff8;transform:rotate(-20deg)}
+.eyebrow{font-size:11px;color:#9c6a7c;letter-spacing:1px}.hero h1{font-size:25px;line-height:1.55;margin:12px 0 8px;max-width:500px}.hero p{font-size:12px;color:#806a70;line-height:2;margin:0;max-width:440px}
+.search{display:flex;gap:8px;margin:17px 0}.search input{flex:1;min-width:0;border:1px solid #eadde0;border-radius:14px;padding:13px;background:white;font:13px Tahoma;outline:none}.search input:focus{border-color:var(--pink)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:11px;color:var(--muted)}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.categories button{white-space:nowrap;border:1px solid #eadde0;background:#fff;border-radius:30px;padding:9px 13px;font:11px Tahoma;color:#765d65}.categories button.active{background:#d98fa8;border-color:#d98fa8;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border:1px solid #f0e5e7;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #69404a0a}
+.art{height:128px;display:grid;place-items:center;font-size:46px;position:relative;background:linear-gradient(135deg,#f4dce5,#fff0e7)}.art.alt{background:linear-gradient(135deg,#eadfe9,#f8e9d8)}.art.gold{background:linear-gradient(135deg,#f1e4d1,#f9e7e9)}.art.rose{background:linear-gradient(135deg,#f4d2d9,#f7e8e2)}
+.art small{position:absolute;top:9px;right:9px;background:#ffffffd9;border-radius:20px;padding:5px 8px;font-size:9px;color:#805b68}
+.cardbody{padding:11px}.card h3{font-size:13px;margin:0 0 7px}.desc{font-size:10px;color:var(--muted);line-height:1.8;min-height:34px}.meta{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:9px;color:#9b8189}
+.actions{display:flex;gap:7px;margin-top:10px}.actions button{border:0;border-radius:10px;padding:9px 8px;font:10px Tahoma;cursor:pointer}.open{background:#d98fa8;color:white;flex:1}.fav{background:#fbf1f4;color:#b46d88;width:38px;font-size:15px}
+.empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#fffdfb;border-top:1px solid #eee1e4;display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+.navinner{width:min(600px,100%);display:flex;justify-content:space-around}.navinner button{background:none;border:0;color:#9c858c;font:10px Tahoma;display:grid;gap:4px;justify-items:center;cursor:pointer}.navinner button span{font-size:19px}.navinner button.active{color:#bd718d}
+.modal{display:none;position:fixed;inset:0;background:#2d1d24a6;z-index:10;padding:18px;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{background:#fffaf7;border-radius:22px;padding:21px;max-width:520px;width:100%;max-height:85vh;overflow:auto}.dialog h2{font-size:19px;margin:0 0 10px}.dialog p,.dialog li{font-size:13px;line-height:2.1;color:#715d64}.close{float:left;border:0;background:#f6e5eb;border-radius:10px;padding:7px 11px;color:#8f526a}
+footer{text-align:center;color:#aa969c;font-size:10px;margin:25px 0 5px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:155px}.hero{padding:34px;min-height:220px}.hero h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">✧</div><div><b>Makeup Trend Studio</b><small>زیبایی، هنر و آموزش میکاپ</small></div></div><span class="pill">نسخه آزمایشی ۱.۰</span></div></header>
+<main>
+<section class="hero"><div class="eyebrow">TREND • LEARN • BEAUTY</div><h1>زیبایی از یادگیری شروع می‌شود ✨</h1><p>ترندهای تازه میکاپ را کشف کن، قدم‌به‌قدم یاد بگیر و سبک مورد علاقه‌ات را بساز.</p></section>
+<div class="search"><input id="search" placeholder="جست‌وجوی آموزش یا سبک میکاپ..." aria-label="جستجو"></div>
+<div class="section-head"><h2>دسته‌بندی آموزش‌ها</h2><span>سبک موردعلاقه‌ات را انتخاب کن</span></div>
+<div class="categories" id="categories"></div>
+<div class="section-head"><h2 id="listTitle">آموزش‌های پیشنهادی</h2><span id="count"></span></div>
+<section class="grid" id="grid"></section>
+<footer>Makeup Trend Studio · محتوای آموزشی نمونه برای نسخه اولیه</footer>
+</main>
+<nav><div class="navinner">
+<button class="active" data-tab="home"><span>⌂</span>خانه</button>
+<button data-tab="all"><span>✧</span>آموزش‌ها</button>
+<button data-tab="saved"><span>♡</span>علاقه‌مندی‌ها</button>
+<button data-tab="about"><span>◎</span>درباره ما</button>
+</div></nav>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close">بستن ×</button><div id="detail"></div></div></div>
+<script>
+const lessons=[
+{id:1,title:"میکاپ لایت و نچرال",cat:"روزانه",level:"مبتدی",time:"۸ دقیقه",emoji:"🌸",tone:"",desc:"آرایش لطیف و طبیعی برای استفاده روزمره.",steps:["پوست را تمیز و مرطوب کن و ضدآفتاب بزن.","از یک لایه سبک کرم‌پودر یا تینت استفاده کن.","کمی رژگونه ملایم روی گونه‌ها بزن.","ریمل و بالم یا رژ لب نود را اضافه کن."]},
+{id:2,title:"میکاپ گلام صورتی",cat:"مجلسی",level:"متوسط",time:"۱۵ دقیقه",emoji:"💗",tone:"rose",desc:"چشم‌های درخشان و لب‌های صورتی برای مهمانی.",steps:["پلک را با پرایمر آماده کن.","سایه صورتی را روی پلک پخش کن.","گوشه خارجی چشم را کمی تیره‌تر کن.","خط چشم ظریف، مژه و رژ صورتی اضافه کن."]},
+{id:3,title:"میکاپ کره‌ای شیشه‌ای",cat:"کره‌ای",level:"مبتدی",time:"۱۰ دقیقه",emoji:"🫧",tone:"alt",desc:"پوستی شاداب و براق با رنگ‌های لطیف.",steps:["پوست را آبرسانی کن.","از بیس سبک و درخشان استفاده کن.","رژگونه صورتی را نزدیک مرکز گونه بزن.","رنگ لب گرادیانی و براق انتخاب کن."]},
+{id:4,title:"اسموکی کلاسیک",cat:"اسموکی",level:"حرفه‌ای",time:"۲۰ دقیقه",emoji:"🖤",tone:"gold",desc:"چشم دودی محو برای آرایش شب و مراسم.",steps:["پرایمر چشم بزن.","سایه قهوه‌ای را در چین پلک محو کن.","رنگ دودی را نزدیک خط مژه قرار بده.","مرزها را با براش تمیز محو و ریمل اضافه کن."]},
+{id:5,title:"آرایش عروس ملایم",cat:"عروس",level:"متوسط",time:"۲۵ دقیقه",emoji:"🤍",tone:"alt",desc:"چهره‌ای درخشان و ماندگار با جلوه ظریف.",steps:["پوست را آبرسانی و آماده کن.","زیرسازی را لایه‌لایه و سبک انجام بده.","چشم‌ها را با رنگ‌های خنثی فرم بده.","با اسپری فیکس، آرایش را تثبیت کن."]},
+{id:6,title:"خط چشم کشیده",cat:"چشم",level:"مبتدی",time:"۷ دقیقه",emoji:"✨",tone:"rose",desc:"ترفند ساده برای کشیده‌تر نشان‌دادن چشم‌ها.",steps:["ابتدا نقطه انتهایی دنباله را مشخص کن.","خط باریکی از گوشه بیرونی به سمت نقطه بکش.","دنباله را به خط مژه وصل کن.","فضای خالی را پر و دو چشم را مقایسه کن."]},
+{id:7,title:"میکاپ عربی",cat:"مجلسی",level:"حرفه‌ای",time:"۲۰ دقیقه",emoji:"👑",tone:"gold",desc:"چشم‌های برجسته با سایه‌های گرم و عمیق.",steps:["پلک را آماده کن.","سایه گرم را در چین پلک محو کن.","رنگ تیره را در گوشه بیرونی تقویت کن.","خط چشم و مژه پرپشت اضافه کن."]},
+{id:8,title:"زیرسازی یکدست پوست",cat:"پوست",level:"مبتدی",time:"۱۲ دقیقه",emoji:"🪞",tone:"",desc:"آماده‌سازی پوست برای جلوه طبیعی‌تر آرایش.",steps:["پوست را متناسب با نوع آن پاکسازی کن.","مرطوب‌کننده و ضدآفتاب مناسب بزن.","پرایمر را فقط در نواحی موردنیاز استفاده کن.","کرم‌پودر را با لایه‌های نازک پخش کن."]}
+];
+const cats=["همه","روزانه","مجلسی","عروس","کره‌ای","اسموکی","چشم","پوست"];
+let active="همه",tab="home",saved=JSON.parse(localStorage.getItem("mts-saved")||"[]");
+const grid=document.getElementById("grid"),search=document.getElementById("search");
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(c=>`<button class="${active===c?"active":""}" data-cat="${c}">${c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;tab="all";render()})}
+function render(){renderCats();let q=search.value.trim();let items=lessons.filter(x=>(active==="همه"||x.cat===active)&&(tab!=="saved"||saved.includes(x.id))&&(x.title.includes(q)||x.desc.includes(q)||x.cat.includes(q)));document.getElementById("listTitle").textContent=tab==="saved"?"علاقه‌مندی‌های من":tab==="about"?"درباره استودیو":"آموزش‌های پیشنهادی";document.getElementById("count").textContent=items.length+" آموزش";if(tab==="about"){grid.innerHTML='<div class="empty">به Makeup Trend Studio خوش آمدی 🌷<br>این نسخه آزمایشی برای نمایش آموزش‌های میکاپ ساخته شده است.</div>';return}grid.innerHTML=items.length?items.map(x=>`<article class="card"><div class="art ${x.tone}"><small>${x.cat}</small>${x.emoji}</div><div class="cardbody"><h3>${x.title}</h3><div class="desc">${x.desc}</div><div class="meta"><span>${x.level}</span><span>${x.time}</span></div><div class="actions"><button class="open" data-open="${x.id}">مشاهده آموزش</button><button class="fav" data-fav="${x.id}" aria-label="علاقه‌مندی">${saved.includes(x.id)?"♥":"♡"}</button></div></div></article>`).join(""):'<div class="empty">آموزشی پیدا نشد. عبارت دیگری جست‌وجو کن.</div>';document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.open));document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>toggleFav(+b.dataset.fav))}
+function toggleFav(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("mts-saved",JSON.stringify(saved));render()}
+function openLesson(id){let x=lessons.find(a=>a.id===id);document.getElementById("detail").innerHTML=`<div style="font-size:40px;margin:12px 0">${x.emoji}</div><h2>${x.title}</h2><p>${x.desc}</p><p><b>سطح:</b> ${x.level} &nbsp; <b>زمان:</b> ${x.time}</p><h3>مراحل آموزش</h3><ol>${x.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p style="font-size:11px;color:#a27d89">نکته: محصولات را ابتدا روی بخش کوچکی از پوست آزمایش کن و از ابزار تمیز استفاده کن.</p>`;document.getElementById("modal").classList.add("show")}
+document.getElementById("close").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")};
+search.oninput=render;document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;active="همه";document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));render()});render();
+</script>
+</body></html>
