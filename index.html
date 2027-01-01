@@ -1,218 +1,125 @@
-
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8e9ed">
-<title>Makeup Trend Studio</title>
-  .grid{
-  grid-template-columns:1fr!important;
-}
-.visual{
-  height:min(110vw,620px)!important;
-}
-.visual img{
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  background:transparent!important;
-}
+<!-- افزونه مدیریت محتوا برای Makeup Trend Studio
+این بخش را دقیقاً قبل از </body> در index.html قرار بده. -->
 <style>
-:root{--p:#cf829e;--d:#9d5874;--bg:#fffaf5;--ink:#46363d;--muted:#927f85;--line:#f0e2e6}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial}
-header{position:sticky;top:0;background:#fffaf5ed;border-bottom:1px solid var(--line);z-index:3}
-.wrap{max-width:950px;margin:auto;padding:13px 16px}
-.head{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#e7b1c3,#fff0e4);display:grid;place-items:center;font-size:23px}
-.brand b{display:block;font-size:14px}
-.brand small{font-size:10px;color:var(--muted)}
-.tag{font-size:10px;color:var(--d);border:1px solid #ead5dc;border-radius:20px;padding:7px;background:white}
-main{max-width:950px;margin:auto;padding:18px 15px 90px}
-.hero{border-radius:24px;padding:25px 20px;background:linear-gradient(120deg,#f1d8e1,#fff0e4 65%,#f7e6d8)}
-.eyebrow{font-size:10px;color:#956477;letter-spacing:1px}
-.hero h1{font-size:25px;line-height:1.6;margin:10px 0 5px}
-.hero p{font-size:12px;color:#806c73;line-height:2;margin:0}
-.search{margin:15px 0}
-.search input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px;font:12px Tahoma;background:white}
-.headrow{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 11px}
-.headrow h2{font-size:16px;margin:0}
-.headrow small{font-size:10px;color:var(--muted)}
-.chips{display:flex;gap:7px;overflow:auto;padding-bottom:5px}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:22px;padding:9px 13px;font:11px Tahoma;color:#765e66}
-.chips button.on{background:var(--p);color:white;border-color:var(--p)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{border:1px solid var(--line);border-radius:17px;background:white;overflow:hidden}
-.visual{height:clamp(250px,70vw,360px);display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#f4dce5,#fff0e6);position:relative;overflow:hidden}
-.visual img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#f8e9ed}
-.coverPlaceholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;height:100%;background:radial-gradient(circle at 50% 35%,#fff8 0,transparent 45%),linear-gradient(135deg,#f4dce5,#fff0e6);position:relative}
-.coverPlaceholder span{font-size:35px;filter:drop-shadow(0 3px 5px #9d587433)}
-.coverPlaceholder small{font-size:8px;color:#956477;background:#ffffffa8;padding:5px 9px;border-radius:20px}
-.visual label{position:absolute;top:8px;right:8px;background:#ffffffdf;border-radius:20px;padding:5px 8px;font-size:9px;z-index:1}
-.body{padding:11px}
-.body h3{font-size:13px;margin:0 0 7px}
-.desc{font-size:10px;color:var(--muted);line-height:1.8;min-height:34px}
-.meta{display:flex;justify-content:space-between;color:#9b8189;font-size:9px;margin-top:8px}
-.actions{display:flex;gap:7px;margin-top:10px}
-.actions button{border:0;border-radius:10px;padding:9px;font:10px Tahoma}
-.primary{background:var(--p);color:white;flex:1}
-.heart{background:#fbf0f4;color:#ae6b86;width:37px;font-size:15px}
-.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-top:16px}
-.panel h3{font-size:14px;margin:0 0 8px}
-.panel p{font-size:11px;color:var(--muted);line-height:2;margin:0}
-.modal{display:none;position:fixed;inset:0;background:#2b1b22a8;z-index:9;padding:15px;align-items:center;justify-content:center}
-.modal.show{display:flex}
-.dialog{width:min(600px,100%);max-height:90vh;overflow:auto;background:var(--bg);border-radius:20px;padding:18px}
-.close{float:left;border:0;background:#f4e3e9;color:var(--d);padding:8px 11px;border-radius:10px}
-.dialog h2{font-size:19px}
-.dialog p,.dialog li{font-size:12px;line-height:2;color:#705d64}
-.tabs{display:flex;gap:7px;margin:15px 0}
-.tabs button{border:1px solid var(--line);background:white;border-radius:20px;padding:9px 14px;font:11px Tahoma}
-.tabs button.active{background:var(--d);color:white}
-.lessonVisual{background:linear-gradient(135deg,#f2dce4,#fff0e6);border-radius:15px;min-height:115px;display:grid;place-items:center;font-size:46px;margin:10px 0;padding:12px}
-.step{border:1px solid var(--line);background:white;border-radius:12px;padding:10px;margin:8px 0;font-size:11px;line-height:1.9}
-.step b{color:var(--d)}
-.video{border-radius:18px;overflow:hidden;background:linear-gradient(145deg,#241a20,#6f4055 58%,#d99bb0);color:white;min-height:230px;display:grid;place-items:center;text-align:center;padding:18px}
-.videoPoster{width:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
-.playMark{width:58px;height:58px;border:1px solid #ffffff99;border-radius:50%;display:grid;place-items:center;font-size:23px;background:#ffffff20}
-.overline{font-size:9px;letter-spacing:2px;color:#f8dce6}
-.videoPoster strong{font-size:20px;line-height:1.6}
-.videoPoster p{font-size:11px;color:#f9eaf0;line-height:2;margin:0}
-.videoPlayer{display:block;width:100%;max-height:420px;background:#171217;border-radius:16px}
-.videoNote{font-size:10px;color:var(--muted);line-height:2;margin-top:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fffdfb;border-top:1px solid var(--line);padding:8px}
-.nav{max-width:600px;margin:auto;display:flex;justify-content:space-around}
-.nav button{border:0;background:none;color:#9b858d;font:10px Tahoma}
-.nav button.active{color:var(--d)}
-footer{text-align:center;color:#aa969c;font-size:10px;margin:25px 0}
-@media(min-width:700px){
-.grid{grid-template-columns:repeat(3,1fr)}
-.visual{height:280px}
-.hero{padding:34px}
-.hero h1{font-size:31px}
-}
+#studioAdminBtn{position:fixed;left:12px;bottom:68px;z-index:20;border:0;border-radius:999px;padding:12px 16px;background:#9d5874;color:#fff;font:12px Tahoma;box-shadow:0 5px 18px #6d344533}
+#studioAdmin{display:none;position:fixed;inset:0;z-index:30;background:#24151dcc;padding:12px;overflow:auto}
+#studioAdmin.open{display:block}
+.sa-box{max-width:650px;margin:20px auto;background:#fffaf5;border-radius:20px;padding:18px;color:#46363d;font-family:Tahoma}
+.sa-box h2{font-size:18px}.sa-box label{display:block;font-size:12px;margin:12px 0 5px}
+.sa-box input,.sa-box textarea,.sa-box select{width:100%;padding:11px;border:1px solid #ead5dc;border-radius:10px;background:white;font:12px Tahoma}
+.sa-box textarea{min-height:75px}.sa-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sa-box button{border:0;border-radius:10px;padding:10px 13px;background:#cf829e;color:white;font:12px Tahoma}
+.sa-box button.secondary{background:#f2e2e8;color:#805268}.sa-list{border-top:1px solid #f0e2e6;margin-top:15px;padding-top:10px}
+.sa-item{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid #f0e2e6;padding:9px 0;font-size:12px}
+.sa-item span{flex:1}.sa-note{font-size:11px;line-height:1.9;color:#806c73}
 </style>
-</head>
-<body>
-<header><div class="wrap head">
-<div class="brand"><div class="logo">✧</div><div><b>Makeup Trend Studio</b><small>زیبایی، هنر و آموزش میکاپ</small></div></div>
-<span class="tag">نسخه آزمایشی ۲.۰</span>
-</div></header>
-<main>
-<section class="hero">
-<div class="eyebrow">TREND • LEARN • GLOW</div>
-<h1>ترندهای زیبایی را یاد بگیر؛ با سلیقه خودت بدرخش ✨</h1>
-<p>آموزش‌های تصویری مرحله‌به‌مرحله و مسیر آماده برای افزودن ویدئوهای آموزشی.</p>
-</section>
-<div class="search"><input id="search" placeholder="جست‌وجوی سبک یا آموزش میکاپ..."></div>
-<div class="headrow"><h2>دسته‌بندی آموزش‌ها</h2><small>سبک دلخواهت را انتخاب کن</small></div>
-<div class="chips" id="cats"></div>
-<div class="headrow"><h2 id="heading">آموزش‌های منتخب</h2><small id="count"></small></div>
-<section class="grid" id="grid"></section>
-<section class="panel"><h3>استودیوی ویدئوهای زیبایی ✨</h3><p>برای هر یک از ۳۰ آموزش، جایگاه پخش ویدئو آماده است. پس از دریافت اجازه صاحب اثر و آماده‌شدن لینک مستقیم ویدئو، آن را در آموزش مربوط قرار می‌دهیم. ویدئوهای این بخش می‌توانند در نسخه رایگان یا ویژه نمایش داده شوند.</p></section>
-<footer>Makeup Trend Studio · نسخه اولیه آموزشی</footer>
-</main>
-<nav><div class="nav">
-<button class="active" data-tab="home">⌂ خانه</button>
-<button data-tab="all">✧ آموزش‌ها</button>
-<button data-tab="saved">♡ علاقه‌مندی‌ها</button>
-<button data-tab="about">◎ درباره ما</button>
-</div></nav>
-<div class="modal" id="modal"><div class="dialog"><button class="close" id="close">بستن ×</button><div id="detail"></div></div></div>
+<button id="studioAdminBtn" type="button">⚙ مدیریت استودیو</button>
+<div id="studioAdmin">
+ <div class="sa-box">
+  <div class="sa-row" style="justify-content:space-between;align-items:center">
+   <h2>مدیریت Makeup Trend Studio</h2><button class="secondary" id="saClose">بستن ×</button>
+  </div>
+  <p class="sa-note">از این بخش می‌توانی آموزش اضافه کنی، آموزش‌های موجود را ویرایش یا حذف کنی، عکس کاور و نشانی ویدئو بگذاری و از اطلاعاتت نسخه پشتیبان بگیری.</p>
+  <label>عنوان آموزش</label><input id="saTitle" placeholder="مثلاً میکاپ اسموکی کلاسیک">
+  <label>دسته‌بندی</label><input id="saCategory" placeholder="مثلاً اسموکی">
+  <label>سطح</label><select id="saLevel"><option>مبتدی</option><option>متوسط</option><option>حرفه‌ای</option></select>
+  <label>مدت آموزش</label><input id="saDuration" placeholder="مثلاً ۱۵ دقیقه">
+  <label>توضیحات کوتاه</label><textarea id="saDesc" placeholder="توضیح آموزش..."></textarea>
+  <label>چهار مرحله آموزش (هر مرحله در یک خط)</label><textarea id="saSteps" placeholder="مرحله اول&#10;مرحله دوم&#10;مرحله سوم&#10;مرحله چهارم"></textarea>
+  <label>انتخاب عکس کاور از گالری گوشی</label><input id="saImage" type="file" accept="image/*">
+  <label>نشانی مستقیم ویدئو (اختیاری، MP4)</label><input id="saVideo" placeholder="https://.../video.mp4">
+  <div class="sa-row">
+   <button id="saSave">ذخیره آموزش</button><button class="secondary" id="saCancel">پاک‌کردن فرم</button>
+  </div>
+  <div class="sa-list">
+   <h3 style="font-size:14px">آموزش‌های فعلی</h3><div id="saLessons"></div>
+  </div>
+  <div class="sa-row">
+   <button id="saExport">گرفتن نسخه پشتیبان</button>
+   <button class="secondary" id="saImportBtn">بازگردانی نسخه پشتیبان</button>
+   <input id="saImport" type="file" accept="application/json" hidden>
+   <button class="secondary" id="saShare">اشتراک‌گذاری لینک اپ</button>
+  </div>
+  <p class="sa-note">نکته مهم: عکس‌ها و تغییرات این بخش فعلاً در همین مرورگر و همین گوشی ذخیره می‌شوند. برای اینکه همه کاربران نسخه به‌روزشده را ببینند، باید بعداً اطلاعات را به نسخه آنلاین متصل کنیم و فایل سایت را در گیت‌هاب به‌روزرسانی کنیم. لینک ویدئو باید مستقیم و قابل‌دسترسی باشد.</p>
+ </div>
+</div>
 <script>
-const lessons=[
-[1,"میکاپ لایت و نچرال","روزانه","مبتدی","۸ دقیقه","🌸","آرایش لطیف و طبیعی برای استفاده روزمره.",["پوست را تمیز و مرطوب کن و ضدآفتاب بزن.","از یک لایه سبک کرم‌پودر یا تینت استفاده کن.","کمی رژگونه ملایم روی گونه‌ها بزن.","ریمل و بالم یا رژ لب نود را اضافه کن."]],
-[2,"میکاپ گلام صورتی","مجلسی","متوسط","۱۵ دقیقه","💗","چشم‌های درخشان و لب‌های صورتی برای مهمانی.",["پلک را با پرایمر آماده کن.","سایه صورتی را روی پلک پخش کن.","گوشه خارجی چشم را کمی تیره‌تر کن.","خط چشم ظریف، مژه و رژ صورتی اضافه کن."]],
-[3,"میکاپ کره‌ای شیشه‌ای","کره‌ای","مبتدی","۱۰ دقیقه","🫧","پوستی شاداب و براق با رنگ‌های لطیف.",["پوست را آبرسانی کن.","از بیس سبک و درخشان استفاده کن.","رژگونه صورتی را نزدیک مرکز گونه بزن.","رنگ لب گرادیانی و براق انتخاب کن."]],
-[4,"اسموکی کلاسیک","اسموکی","حرفه‌ای","۲۰ دقیقه","🖤","چشم دودی محو برای آرایش شب و مراسم.",["پرایمر چشم بزن.","سایه قهوه‌ای را در چین پلک محو کن.","رنگ دودی را نزدیک خط مژه قرار بده.","مرزها را با براش تمیز محو و ریمل اضافه کن."]],
-[5,"آرایش عروس ملایم","عروس","متوسط","۲۵ دقیقه","🤍","چهره‌ای درخشان و ماندگار با جلوه ظریف.",["پوست را آبرسانی و آماده کن.","زیرسازی را لایه‌لایه و سبک انجام بده.","چشم‌ها را با رنگ‌های خنثی فرم بده.","با اسپری فیکس، آرایش را تثبیت کن."]],
-[6,"خط چشم کشیده","چشم","مبتدی","۷ دقیقه","✨","ترفند ساده برای کشیده‌تر نشان‌دادن چشم‌ها.",["نقطه انتهایی دنباله را مشخص کن.","خط باریکی از گوشه بیرونی به سمت نقطه بکش.","دنباله را به خط مژه وصل کن.","فضای خالی را پر و دو چشم را مقایسه کن."]],
-[7,"میکاپ عربی","مجلسی","حرفه‌ای","۲۰ دقیقه","👑","چشم‌های برجسته با سایه‌های گرم و عمیق.",["پلک را آماده کن.","سایه گرم را در چین پلک محو کن.","رنگ تیره را در گوشه بیرونی تقویت کن.","خط چشم و مژه پرپشت اضافه کن."]],
-[8,"زیرسازی یکدست پوست","پوست","مبتدی","۱۲ دقیقه","🪞","آماده‌سازی پوست برای جلوه طبیعی‌تر آرایش.",["پوست را متناسب با نوع آن پاکسازی کن.","مرطوب‌کننده و ضدآفتاب مناسب بزن.","پرایمر را فقط در نواحی موردنیاز استفاده کن.","کرم‌پودر را با لایه‌های نازک پخش کن."]],
-[9,"انتخاب رنگ کرم‌پودر","پوست","مبتدی","۹ دقیقه","🎨","پیدا کردن تناژ و رنگ نزدیک به رنگ طبیعی پوست.",["رنگ پوست و زیرتون آن را در نور طبیعی بررسی کن.","سه رنگ نزدیک را روی خط فک امتحان کن.","چند دقیقه برای اکسیدشدن محصول صبر کن.","رنگی را انتخاب کن که با گردن هماهنگ باشد."]],
-[10,"کانتورینگ طبیعی","کانتور","متوسط","۱۴ دقیقه","🪄","فرم‌دهی ملایم صورت بدون خطوط سنگین.",["محصول کانتور را یک تا دو درجه تیره‌تر انتخاب کن.","مقدار کمی زیر استخوان گونه قرار بده.","کناره‌های پیشانی و فک را در صورت نیاز کانتور کن.","با اسفنج یا براش مرزها را محو کن."]],
-[11,"هایلایتر درخشان","پوست","مبتدی","۶ دقیقه","✨","درخشش کنترل‌شده روی نقاط برجسته صورت.",["بافت مناسب پوستت را انتخاب کن.","مقدار کمی روی بالای گونه بزن.","در صورت تمایل کمی روی پل بینی بزن.","لبه‌ها را با براش نرم محو کن."]],
-[12,"رژگونه‌زدن متناسب با فرم صورت","پوست","مبتدی","۸ دقیقه","🌷","جای‌گذاری رژگونه برای جلوه شاداب و متعادل.",["فرم کلی صورت را بررسی کن.","رژگونه را با مقدار کم شروع کن.","رنگ را به‌آرامی در جهت مناسب پخش کن.","دو طرف صورت را از روبه‌رو بررسی کن."]],
-[13,"میکاپ چشم قهوه‌ای گرم","چشم","متوسط","۱۳ دقیقه","🤎","ترکیب سایه‌های گرم برای آرایش روز و شب.",["رنگ روشن را روی پلک بزن.","قهوه‌ای متوسط را در چین پلک محو کن.","قهوه‌ای تیره را نزدیک گوشه بیرونی اضافه کن.","مرز رنگ‌ها را نرم و یکدست کن."]],
-[14,"سایه چشم شاین","چشم","متوسط","۱۰ دقیقه","🌟","استفاده ظریف از سایه براق برای مهمانی.",["ابتدا سایه مات پایه را پخش کن.","شاین را با انگشت یا براش تخت روی پلک بگذار.","از تماس ذرات با داخل چشم جلوگیری کن.","لبه‌ها را با سایه مات محو کن."]],
-[15,"میکاپ چشم برای پلک افتاده","چشم","حرفه‌ای","۱۵ دقیقه","👁️","جای‌گذاری سایه برای نمایان‌تر شدن رنگ در حالت چشم باز.",["در حالت چشم باز محل چین پلک را مشخص کن.","رنگ انتقالی را کمی بالاتر از چین طبیعی بزن.","گوشه بیرونی را به سمت بالا محو کن.","خط چشم را باریک نگه دار و نتیجه را با چشم باز بررسی کن."]],
-[16,"ابروی طبیعی و مرتب","ابرو","مبتدی","۸ دقیقه","🪶","پر کردن خلأهای ابرو با حفظ فرم طبیعی.",["ابروها را با برس رو به بالا شانه کن.","خلأها را با ضربه‌های کوتاه پر کن.","ابتدای ابرو را کم‌رنگ‌تر نگه دار.","با ژل ابرو موها را مرتب کن."]],
-[17,"لیفت و حالت‌دهی مژه با ریمل","مژه","مبتدی","۵ دقیقه","🖤","حالت دادن مژه‌ها بدون چسباندن تارها.",["مژه‌ها را تمیز و خشک نگه دار.","در صورت تمایل از فرمژه تمیز استفاده کن.","ریمل را از ریشه به سمت نوک بکش.","لایه دوم را پس از کمی خشک‌شدن اضافه کن."]],
-[18,"مژه مصنوعی طبیعی","مژه","متوسط","۱۲ دقیقه","🦋","نصب مژه سبک برای آرایش روزانه یا مهمانی.",["نوار مژه را با اندازه چشم تطبیق بده.","در صورت نیاز گوشه اضافه را کوتاه کن.","چسب مخصوص مژه را طبق دستور محصول استفاده کن.","پس از چسبناک‌شدن، نزدیک خط مژه قرار بده."]],
-[19,"خط لب و لب‌های حجیم‌تر","لب","مبتدی","۷ دقیقه","💋","فرم‌دهی ظریف لب با خط لب هماهنگ.",["لب را با بالم نرم کن و اضافه آن را بگیر.","خط لب نزدیک مرز طبیعی لب بکش.","گوشه‌ها را کمی با مداد پر کن.","رژ لب را بزن و مرزها را محو کن."]],
-[20,"لب گرادیانی کره‌ای","لب","مبتدی","۶ دقیقه","🍓","ترکیب دو رنگ برای جلوه محو و لطیف.",["رنگ ملایم را روی کل لب بزن.","رنگ پررنگ‌تر را در مرکز لب قرار بده.","با ضربه‌های آرام مرز دو رنگ را محو کن.","در صورت تمایل برق لب سبک اضافه کن."]],
-[21,"رژ لب قرمز کلاسیک","لب","متوسط","۹ دقیقه","❤️","لب قرمز مرتب و ماندگار برای استایل کلاسیک.",["لب را آماده و مرطوب کن.","با خط لب هم‌رنگ، فرم طبیعی را مشخص کن.","رژ را از مرکز به گوشه‌ها پخش کن.","اضافه رنگ را با دستمال بگیر و لایه دوم بزن."]],
-[22,"میکاپ مونوکروم هلویی","روزانه","مبتدی","۱۰ دقیقه","🍑","هماهنگی رنگ گونه، چشم و لب با تناژ هلویی.",["سایه هلویی ملایم را روی پلک بزن.","رژگونه هلویی را به‌آرامی محو کن.","رژ لب نزدیک به همان تناژ انتخاب کن.","شدت رنگ‌ها را متعادل نگه دار."]],
-[23,"میکاپ مینیمال اداری","روزانه","مبتدی","۸ دقیقه","☕","آرایش مرتب و سبک برای روزهای کاری.",["پوست را مرطوب و آماده کن.","فقط نواحی موردنیاز را با پوشاننده اصلاح کن.","ریمل و مرتب‌کننده ابرو استفاده کن.","رژ لب نود یا بالم رنگی بزن."]],
-[24,"میکاپ شب براق","مجلسی","متوسط","۱۷ دقیقه","🌙","آرایش چشم و پوست درخشان برای مراسم شب.",["زیرسازی را نازک و لایه‌ای انجام بده.","سایه تیره را در گوشه بیرونی محو کن.","شاین را در مرکز پلک اضافه کن.","آرایش را با اسپری فیکس مناسب تثبیت کن."]],
-[25,"میکاپ نود قهوه‌ای","روزانه","متوسط","۱۲ دقیقه","🤎","آرایش یکدست با طیف قهوه‌ای و رنگ‌های خنثی.",["از سایه بژ برای پایه استفاده کن.","قهوه‌ای روشن را در چین پلک محو کن.","خط مژه را با مداد قهوه‌ای مشخص کن.","رژ لب نود هماهنگ با زیرتون پوست بزن."]],
-[26,"آماده‌سازی پوست خشک","پوست","مبتدی","۹ دقیقه","💧","آماده کردن پوست خشک برای نشستن بهتر آرایش.",["از شوینده ملایم استفاده کن.","مرطوب‌کننده سازگار با پوستت بزن.","برای جذب محصول کمی صبر کن.","کرم‌پودر را با لایه نازک و ضربه‌ای پخش کن."]],
-[27,"آماده‌سازی پوست چرب","پوست","متوسط","۱۰ دقیقه","🌿","کمک به کنترل برق پوست پیش از آرایش.",["پوست را با شوینده ملایم پاک کن.","مرطوب‌کننده سبک و غیرکومدون‌زا استفاده کن.","پرایمر را فقط در نواحی چرب بزن.","محصولات را نازک لایه‌گذاری کن."]],
-[28,"فیکس کردن آرایش","پوست","مبتدی","۶ دقیقه","💨","تثبیت آرایش با پودر و اسپری به اندازه مناسب.",["پس از کرم‌پودر کمی برای نشستن آن صبر کن.","پودر را فقط روی نواحی لازم بزن.","اسپری فیکس را طبق فاصله درج‌شده روی محصول استفاده کن.","اجازه بده آرایش بدون لمس خشک شود."]],
-[29,"میکاپ صورتی رمانتیک","مجلسی","متوسط","۱۴ دقیقه","🌺","ترکیب صورتی ملایم با جلوه لطیف و درخشان.",["سایه صورتی روشن را روی پلک پخش کن.","رنگ رز را در گوشه بیرونی محو کن.","رژگونه صورتی را ملایم اضافه کن.","رژ لب رز یا صورتی هماهنگ انتخاب کن."]],
-[30,"پاک کردن اصولی آرایش","پوست","مبتدی","۷ دقیقه","🫧","پاکسازی ملایم پوست پس از پایان روز.",["با پاک‌کننده مناسب آرایش چشم و لب را پاک کن.","باقی آرایش را با شوینده ملایم بشوی.","پوست را بدون کشیدن حوله خشک کن.","مرطوب‌کننده مناسب استفاده کن."]]
-];
-
-const videoLibrary={};
-const coverLibrary={1:"https://neginvs66-png.github.io/makeup-trend-studio/RZ-Iw7VFeaV7llauseTzG88qJGIgX416YFuVB-5kaOkYpgy9IRFHZKHN2bIzkqjjHCOXaUN4l9Nm21nqSkisFPDMqVZWmT8nGESEEA2YbAIL4uH4EWom8rouEsBRNDUyYdshORNFy2Yor5vAsCAX2lR41sQxwki3MO6tw4Go-uxozrA9gDnJajo1wVrjaI8E.jpeg"};
-
-const cats=["همه","روزانه","مجلسی","عروس","کره‌ای","اسموکی","چشم","پوست","کانتور","ابرو","مژه","لب"];
-let cat="همه",tab="home";
-let saved=[];
-try{saved=JSON.parse(localStorage.getItem("mts-saved")||"[]")}catch(e){saved=[]}
-const $=s=>document.querySelector(s);
-
-function render(){
-$("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-cat="${c}">${c}</button>`).join("");
-document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;tab="all";render()});
-let q=$("#search").value.trim();
-let items=lessons.filter(x=>(cat==="همه"||x[2]===cat)&&(tab!=="saved"||saved.includes(x[0]))&&(x[1].includes(q)||x[6].includes(q)||x[2].includes(q)));
-$("#heading").textContent=tab==="saved"?"علاقه‌مندی‌های من":tab==="about"?"درباره استودیو":"آموزش‌های منتخب";
-$("#count").textContent=items.length+" آموزش";
-if(tab==="about"){
-$("#grid").innerHTML='<div class="panel" style="grid-column:1/-1"><h3>به Makeup Trend Studio خوش آمدی 🌷</h3><p>هدف ما آموزش میکاپ با راهنمای تصویری و ویدئویی است. این نسخه آزمایشی است و محتوا به‌تدریج تکمیل می‌شود.</p></div>';
-return;
-}
-$("#grid").innerHTML=items.length?items.map(x=>`<article class="card"><div class="visual"><label>${x[2]}</label>${coverLibrary[x[0]]?`<img src="${coverLibrary[x[0]]}" alt="کاور ${x[1]}" loading="lazy">`:`<div class="coverPlaceholder"><span>${x[5]}</span><small>کاور اختصاصی این آموزش</small></div>`}</div><div class="body"><h3>${x[1]}</h3><div class="desc">${x[6]}</div><div class="meta"><span>${x[3]}</span><span>${x[4]}</span></div><div class="actions"><button class="primary" data-open="${x[0]}">شروع آموزش</button><button class="heart" data-fav="${x[0]}">${saved.includes(x[0])?"♥":"♡"}</button></div></div></article>`).join(""):'<div style="grid-column:1/-1;text-align:center;padding:25px;color:#927f85">موردی پیدا نشد.</div>';
-document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.open));
-document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
-let id=+b.dataset.fav;
-saved=saved.includes(id)?saved.filter(v=>v!==id):[...saved,id];
-localStorage.setItem("mts-saved",JSON.stringify(saved));
-render();
-});
-}
-
-function openLesson(id){
-let x=lessons.find(v=>v[0]===id);
-$("#detail").innerHTML=`<div style="font-size:38px;margin:12px 0">${x[5]}</div><h2>${x[1]}</h2><p>${x[6]}</p><div class="tabs"><button class="active" id="imgTab">آموزش تصویری</button><button id="vidTab">آموزش ویدئویی</button></div><div id="content"></div>`;
-showImage(x);
-$("#imgTab").onclick=()=>{$("#imgTab").classList.add("active");$("#vidTab").classList.remove("active");showImage(x)};
-$("#vidTab").onclick=()=>{
-$("#vidTab").classList.add("active");
-$("#imgTab").classList.remove("active");
-const videoUrl=videoLibrary[id];
-$("#content").innerHTML=videoUrl?`<video class="videoPlayer" controls playsinline preload="metadata"><source src="${videoUrl}" type="video/mp4">مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.</video><p class="videoNote">برای تماشای بهتر، گوشی را در حالت عمودی نگه دار.</p>`:`<div class="video"><div class="videoPoster"><span class="overline">MAKEUP TREND STUDIO</span><div class="playMark">▶</div><strong>آموزش ویدئویی ${x[1]}</strong><p>ویدئوی این آموزش پس از دریافت مجوز انتشار اضافه می‌شود.</p></div></div><p class="videoNote">پخش‌کننده آماده است. پس از تأیید مجوز ویدئو، فقط نشانی مستقیم فایل MP4 را به فهرست ویدئوها اضافه می‌کنیم.</p>`;
-};
-$("#modal").classList.add("show");
-}
-
-function showImage(x){
-$("#content").innerHTML=`<div class="lessonVisual">${x[5]}<div style="font-size:10px;color:#8a6674">راهنمای تصویری مرحله‌به‌مرحله</div></div>${x[7].map((s,i)=>`<div class="step"><b>مرحله ${i+1}:</b> ${s}</div>`).join("")}<p style="font-size:10px;color:#9b8189">از ابزار تمیز استفاده کن و محصولات جدید را ابتدا روی بخش کوچکی از پوست امتحان کن.</p>`;
-}
-
-$("#close").onclick=()=>$("#modal").classList.remove("show");
-$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.remove("show")};
-$("#search").oninput=render;
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
-tab=b.dataset.tab;
-cat="همه";
-document.querySelectorAll("[data-tab]").forEach(v=>v.classList.toggle("active",v===b));
-render();
-});
-render();
+(()=>{
+ const $=id=>document.getElementById(id);
+ const KEY="mts-admin-v1";
+ let editing=null, imageData="";
+ let extra=[];
+ try{extra=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){extra=[]}
+ // داده‌های ذخیره‌شده قبلی را به فهرست اصلی اضافه یا روی آن اعمال کن
+ function applyStored(){
+  extra.forEach(item=>{
+   const i=lessons.findIndex(x=>x[0]===item.id);
+   const row=[item.id,item.title,item.category,item.level,item.duration,item.icon||"✨",item.desc,item.steps];
+   if(i>=0) lessons[i]=row; else lessons.push(row);
+   if(item.image) coverLibrary[item.id]=item.image;
+   if(item.video) videoLibrary[item.id]=item.video;
+  });
+ }
+ applyStored();
+ function persist(){localStorage.setItem(KEY,JSON.stringify(extra))}
+ function clearForm(){
+  editing=null;imageData="";
+  ["saTitle","saCategory","saDuration","saDesc","saSteps","saVideo"].forEach(id=>$(id).value="");
+  $("saLevel").value="مبتدی";$("saImage").value="";
+  $("saSave").textContent="ذخیره آموزش";
+ }
+ function list(){
+  $("saLessons").innerHTML=lessons.map(x=>`<div class="sa-item"><span>${x[0]} ـ ${x[1]}</span><button class="secondary" data-edit="${x[0]}">ویرایش</button><button data-del="${x[0]}">حذف</button></div>`).join("");
+  $("saLessons").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>edit(+b.dataset.edit));
+  $("saLessons").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>remove(+b.dataset.del));
+ }
+ function edit(id){
+  const x=lessons.find(v=>v[0]===id);if(!x)return;
+  editing=id;$("saTitle").value=x[1];$("saCategory").value=x[2];$("saLevel").value=x[3];$("saDuration").value=x[4];$("saDesc").value=x[6];$("saSteps").value=x[7].join("\n");$("saVideo").value=videoLibrary[id]||"";imageData=coverLibrary[id]||"";$("saSave").textContent="ذخیره ویرایش";
+  $("studioAdmin").scrollTop=0;
+ }
+ function remove(id){
+  if(!confirm("این آموزش حذف شود؟"))return;
+  const i=lessons.findIndex(x=>x[0]===id);if(i>=0)lessons.splice(i,1);
+  extra=extra.filter(x=>x.id!==id);delete coverLibrary[id];delete videoLibrary[id];
+  persist();render();list();clearForm();
+ }
+ $("saImage").onchange=()=>{
+  const file=$("saImage").files[0];if(!file)return;
+  if(file.size>1800000){alert("حجم عکس بیشتر از ۱.۸ مگابایت است. لطفاً عکس کوچک‌تری انتخاب کن.");$("saImage").value="";return}
+  const reader=new FileReader();reader.onload=()=>imageData=reader.result;reader.readAsDataURL(file);
+ };
+ $("saSave").onclick=()=>{
+  const title=$("saTitle").value.trim(),category=$("saCategory").value.trim(),desc=$("saDesc").value.trim();
+  const steps=$("saSteps").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!title||!category||!desc||steps.length<1){alert("عنوان، دسته‌بندی، توضیحات و دست‌کم یک مرحله را وارد کن.");return}
+  const id=editing||Math.max(0,...lessons.map(x=>x[0]))+1;
+  const old=extra.find(x=>x.id===id);
+  const item={id,title,category,level:$("saLevel").value,duration:$("saDuration").value.trim()||"۱۰ دقیقه",desc,steps,icon:lessons.find(x=>x[0]===id)?.[5]||"✨",image:imageData||(old&&old.image)||"",video:$("saVideo").value.trim()};
+  const at=extra.findIndex(x=>x.id===id);if(at>=0)extra[at]=item;else extra.push(item);
+  if(item.image)coverLibrary[id]=item.image;
+  if(item.video)videoLibrary[id]=item.video;else delete videoLibrary[id];
+  persist();applyStored();render();list();clearForm();alert("آموزش ذخیره شد.");
+ };
+ $("studioAdminBtn").onclick=()=>{$("studioAdmin").classList.add("open");list()};
+ $("saClose").onclick=()=>$("studioAdmin").classList.remove("open");
+ $("saCancel").onclick=clearForm;
+ $("saExport").onclick=()=>{
+  const data={version:1,items:extra};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="makeup-trend-studio-backup.json";a.click();URL.revokeObjectURL(a.href);
+ };
+ $("saImportBtn").onclick=()=>$("saImport").click();
+ $("saImport").onchange=async()=>{
+  const f=$("saImport").files[0];if(!f)return;
+  try{const data=JSON.parse(await f.text());if(!Array.isArray(data.items))throw Error();extra=data.items;persist();location.reload()}catch(e){alert("فایل پشتیبان معتبر نیست.")}
+ };
+ $("saShare").onclick=async()=>{
+  const url=location.href.split("?")[0];
+  if(navigator.share){try{await navigator.share({title:"Makeup Trend Studio",url})}catch(e){}}
+  else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert("لینک اپ کپی شد.")}
+  else prompt("لینک اپ را کپی کن:",url);
+ };
+ list();
+})();
 </script>
-</body>
-</html>
